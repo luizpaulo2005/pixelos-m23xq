@@ -8,8 +8,8 @@
   <remote name="krazey" fetch="https://github.com/krazey" />
   <remove-project name="platform/packages/modules/ImsMedia" />
   <remove-project name="platform/packages/modules/ImsStack" />
-  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="krazey" revision="android17-release" />
-  <project path="packages/modules/ImsStack" name="ImsStack" remote="krazey" revision="android17-release" />
+  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="krazey" revision="main" />
+  <project path="packages/modules/ImsStack" name="ImsStack" remote="krazey" revision="main" />
   <project path="packages/apps/CarrierSettings" name="CarrierSettings" remote="krazey" revision="main" />
   <!-- hardware/samsung: namespace + VINTF matrix required by device tree -->
   <remote name="los" fetch="https://github.com/LineageOS" />
