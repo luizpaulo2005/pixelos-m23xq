@@ -1,5 +1,11 @@
 # PixelOS for Samsung Galaxy M23 5G (m23xq)
 
+[![Download PixelOS for M23](https://img.shields.io/sourceforge/dt/pixelos-m23xq.svg)](https://sourceforge.net/projects/pixelos-m23xq/files/17/)
+[![Latest release](https://img.shields.io/github/v/release/luizpaulo2005/pixelos-m23xq)](https://github.com/luizpaulo2005/pixelos-m23xq/releases/latest)
+
+<a href="https://sourceforge.net/projects/pixelos-m23xq/"><img width="125" alt="Open Source Rising Star" src="https://b.sf-syn.com/badge_img/4167607/oss-rising-star-white?achievement=oss-rising-star&r=https%3A%2F%2Fgithub.com%2Fluizpaulo2005%2Fpixelos-m23xq"></a>
+<a href="https://sourceforge.net/projects/pixelos-m23xq/"><img width="125" alt="Users love PixelOS for M23" src="https://b.sf-syn.com/badge_img/4167607/oss-users-love-us-white?r=https%3A%2F%2Fgithub.com%2Fluizpaulo2005%2Fpixelos-m23xq"></a>
+
 Unofficial PixelOS builds for the Samsung Galaxy M23 5G (SM-M236B, m23xq).
 
 PixelOS is an AOSP-based custom ROM that brings the Pixel look and features, with Google apps included.
@@ -10,9 +16,9 @@ PixelOS is an AOSP-based custom ROM that brings the Pixel look and features, wit
 |---|---|
 | **Device** | Samsung Galaxy M23 5G (SM-M236B, m23xq) |
 | **Tested on** | SM-M236B/DS, Brazilian variant only. It should also work on the Galaxy F23 5G (SM-E236B), but that is untested. |
-| **Android** | 17 (security patch 2026-11-01) |
+| **Android** | 17 (security patch 2026-12-01) |
 | **Kernel** | Linux 4.19 |
-| **Based on** | PixelOS 17 (seventeen) and akifakif32's m23xq sources |
+| **Based on** | PixelOS 17 (seventeen), akifakif32's m23xq sources and Aflaungos' sm7225 kernel |
 | **Build type** | user, signed with private release keys |
 | **Status** | Beta |
 | **Maintainer** | [luizpaulo2005](https://github.com/luizpaulo2005) |
@@ -44,19 +50,16 @@ Tested with a SIM card:
 
 - Boot, SELinux Enforcing, file-based encryption, verified boot (green)
 - Calls, SMS, mobile data (LTE with carrier aggregation)
+- VoLTE and Wi-Fi calling, incoming and outgoing (tested on Vivo, Brazil)
 - Wi-Fi, Bluetooth, NFC
 - Cameras, audio, fingerprint, sensors, charging
 - USB file transfer (MTP)
 - Google apps and Play Store
 
-## Not tested yet
-
-- VoLTE and Wi-Fi calling (no VoLTE coverage in the maintainer's area). The 4G calling option is present. Reports are welcome.
-
 ## Known issues
 
+- With VoLTE on, Vivo rejects SMS over IMS. The phone then resends it over the regular network, so sending takes about 10 seconds longer.
 - Vibration didn't work on the test unit, but that unit doesn't vibrate in the Samsung bootloader either (hardware fault). Reports from other units are welcome.
-- Reconnecting to some WPA3 (SAE) networks may fail with "wrong password". WPA2 works.
 
 Please report other issues with logs.
 
@@ -102,6 +105,19 @@ From a previous build of this ROM: Recovery > **Apply update > Apply from ADB** 
 
 ## Changes in these builds
 
+### December 2026 (17.0-20261208)
+
+- December 2026 security patch.
+- VoLTE and Wi-Fi calling now work: the IMS modules track krazey's `main` branch, which includes the SELinux rule that hands the call audio (RTP) socket to ImsMedia.
+- SMS sent while VoLTE is on now falls back to the regular network when the carrier rejects SMS over IMS.
+- Fixed Wi-Fi dropping once about a minute after boot: the kernel now provides the `boot_wlan` node that Samsung's MAC loader waits for.
+- Moved the kernel to Aflaungos' sm7225 kernel and added akifakif32's USB (xhci) double-free fix.
+- Merged akifakif32's device updates: radio HAL and argosd built from source, newer RIL blobs, audio and memory (lmkd/zram) tuning.
+- Added Seedvault as the default backup app.
+- Fixed the "modified OS" warning in Galaxy Wearable.
+
+### Earlier
+
 - Ported akifakif32's device tree to PixelOS.
 - Moved the kernel to the samsung-sm7225 `lineage-23.2-rebase` base, which the Android 17 BPF loader needs.
 - Fixed a GPU (kgsl) memory leak that froze the phone after a few minutes of use.
@@ -116,7 +132,7 @@ From a previous build of this ROM: Recovery > **Apply update > Apply from ADB** 
 
 - Device tree: [luizpaulo2005/android_device_samsung_m23xq](https://github.com/luizpaulo2005/android_device_samsung_m23xq/tree/17.0-rebase)
 - Vendor: [luizpaulo2005/android_vendor_samsung_m23xq](https://github.com/luizpaulo2005/android_vendor_samsung_m23xq/tree/17.0)
-- Kernel: [luizpaulo2005/android_kernel_samsung_sm7225](https://github.com/luizpaulo2005/android_kernel_samsung_sm7225/tree/seventeen)
+- Kernel: [luizpaulo2005/android_kernel_samsung_m23xq](https://github.com/luizpaulo2005/android_kernel_samsung_m23xq/tree/pixelos-17)
 - Samsung hardware: [luizpaulo2005/android_hardware_samsung](https://github.com/luizpaulo2005/android_hardware_samsung/tree/lineage-24.0)
 - IMS: [krazey/ImsStack](https://github.com/krazey/ImsStack) and [krazey/ImsMedia](https://github.com/krazey/ImsMedia)
 - Local manifest: [m23xq.xml](m23xq.xml)
@@ -126,6 +142,6 @@ From a previous build of this ROM: Recovery > **Apply update > Apply from ADB** 
 
 - PixelOS team
 - akifakif32 for the m23xq device and vendor sources
-- samsung-sm7225 kernel maintainers
+- Aflaungos and the samsung-sm7225 kernel maintainers
 - krazey for the IMS modules
 - LineageOS
